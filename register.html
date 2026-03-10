@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register — Typing Master</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-left">
+      <button id="backBtn" class="nav-btn" aria-label="Go back">🔙</button>
+      <h1><a href="index.html">ProTyper</a></h1>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="login.html">Login</a>
+      <button id="themeToggle" class="nav-btn" aria-label="Toggle theme">🌙</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="form-grid">
+      <div class="signup-hero card">
+        <div style="font-size:48px">🎉</div>
+        <h3>Create your account</h3>
+        <p class="muted">Join Typing Master to save progress, track improvements, and get personalized lessons.</p>
+        <p class="small muted">This is a demo — your data is stored locally in your browser.</p>
+      </div>
+
+      <form id="registerForm" class="card" aria-label="Sign up form">
+        <div style="display:flex;gap:8px">
+          <div class="form-field" style="flex:1">
+            <label>First name</label>
+            <input id="firstName" required placeholder="Jane">
+          </div>
+          <div class="form-field" style="flex:1">
+            <label>Last name</label>
+            <input id="lastName" required placeholder="Doe">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Email address</label>
+          <input id="email" type="email" required placeholder="you@example.com">
+        </div>
+
+        <div class="form-row">
+          <div class="form-field" style="flex:1">
+            <label>Username</label>
+            <input id="username" required placeholder="choose-a-username">
+          </div>
+          <div class="form-field" style="width:140px">
+            <label>Birthday</label>
+            <input id="birthday" type="date">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Gender</label>
+          <select id="gender">
+            <option value="">Prefer not to say</option>
+            <option value="female">Female</option>
+            <option value="male">Male</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field" style="flex:1">
+            <label>Password</label>
+            <input id="password" type="password" required placeholder="At least 6 characters">
+          </div>
+          <div class="form-field" style="flex:1">
+            <label>Confirm Password</label>
+            <input id="confirmPassword" type="password" required>
+          </div>
+        </div>
+
+        <label class="small muted"><input id="terms" type="checkbox"> I agree to the Terms (demo only)</label>
+
+        <div style="display:flex;align-items:center;gap:10px;margin-top:8px">
+          <button id="submitBtn" type="submit" class="btn">Sign Up</button>
+          <a href="login.html" class="small muted">Already have an account?</a>
+        </div>
+
+        <p id="msg" class="muted small" style="margin-top:8px"></p>
+      </form>
+    </div>
+  </main>
+
+  <script src="theme.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    const form = document.getElementById('registerForm');
+    const params = new URLSearchParams(window.location.search);
+    const nextUrl = params.get('next');
+    function validEmail(e){ return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e); }
+    form.addEventListener('submit', e=>{
+      e.preventDefault();
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName = document.getElementById('lastName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const username = document.getElementById('username').value.trim();
+      const birthday = document.getElementById('birthday').value;
+      const gender = document.getElementById('gender').value;
+      const password = document.getElementById('password').value;
+      const confirm = document.getElementById('confirmPassword').value;
+      const terms = document.getElementById('terms').checked;
+      const msg = document.getElementById('msg');
+      msg.textContent = '';
+      if(!terms){ msg.textContent = 'You must agree to the Terms to register.'; return; }
+      if(!validEmail(email)){ msg.textContent = 'Please enter a valid email address.'; return; }
+      if(password.length < 6){ msg.textContent = 'Password must be at least 6 characters.'; return; }
+      if(password !== confirm){ msg.textContent = 'Passwords do not match.'; return; }
+      const profile = { firstName, lastName, email, birthday, gender };
+      const r = Auth.register(username, password, profile);
+      if(r.ok){ msg.textContent='Registered — redirecting...'; setTimeout(()=>{ if(nextUrl) location.href = nextUrl; else location.href='index.html'; },800); }
+      else { msg.textContent = r.message; }
+    });
+  </script>
+</body>
+</html>

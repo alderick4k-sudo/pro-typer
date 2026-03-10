@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ProTyper — Home</title>
+  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="Practice typing speed and accuracy with Typing Master." />
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-left">
+      <button id="backBtn" class="nav-btn" aria-label="Go back">🔙</button>
+      <h1><a href="index.html">ProTyper</a></h1>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="typing.html">Try the Test</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+      <a href="profile.html">Profile</a>
+      <button id="themeToggle" class="nav-btn" aria-label="Toggle theme">🌙</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Improve your typing speed and accuracy</h2>
+      <p>Typing Master is a lightweight web app that helps you practice typing with timed tests, real-time feedback, and simple metrics like WPM and accuracy.</p>
+      <p><a class="cta" href="typing.html">Start a typing test</a></p>
+    </section>
+
+    <section class="features">
+      <h3>How it helps</h3>
+      <ul>
+        <li>Practice with random sample paragraphs.</li>
+        <li>Start on your first keystroke; timer runs live.</li>
+        <li>See WPM, accuracy, and detailed character match stats.</li>
+      </ul>
+    </section>
+
+    <section class="about">
+      <h3>Purpose</h3>
+      <p>This site is intended to provide a simple, distraction-free place for learners to build muscle memory and increase typing fluency. Open the test, type the shown text, and review your stats when finished.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made with ♥ — Typing Master</p>
+  </footer>
+  <section class="lessons container">
+    <h3>Lessons (Beginner → Pro)</h3>
+    <div class="lesson" data-id="lesson-1">
+      <span class="emoji">🧑‍💻</span>
+      <div class="lesson-content">
+        <strong>Home-row basics</strong>
+        <p class="muted">Place your fingers on the home row (ASDF / JKL;) and learn the correct starting position.</p>
+      </div>
+      <div class="stars" data-lesson="lesson-1" aria-label="Rate lesson 1"></div>
+    </div>
+
+    <div class="lesson" data-id="lesson-2">
+      <span class="emoji">�</span>
+      <div class="lesson-content">
+        <strong>Numbers &amp; Symbols</strong>
+        <p class="muted">Master typing numbers (0-9), special characters, and punctuation marks.</p>
+      </div>
+      <div class="stars" data-lesson="lesson-2" aria-label="Rate lesson 2"></div>
+    </div>
+
+    <div class="lesson" data-id="lesson-3">
+      <span class="emoji">⌨️</span>
+      <div class="lesson-content">
+        <strong>Full keyboard coverage</strong>
+        <p class="muted">Practice all keys including upper rows and learn efficient finger transitions.</p>
+      </div>
+      <div class="stars" data-lesson="lesson-3" aria-label="Rate lesson 3"></div>
+    </div>
+
+    <div class="lesson" data-id="lesson-4">
+      <span class="emoji">⏱️</span>
+      <div class="lesson-content">
+        <strong>Speed drills</strong>
+        <p class="muted">Build typing velocity with high-frequency words and rapid-fire practice.</p>
+      </div>
+      <div class="stars" data-lesson="lesson-4" aria-label="Rate lesson 4"></div>
+    </div>
+
+    <div class="lesson" data-id="lesson-5">
+      <span class="emoji">📝</span>
+      <div class="lesson-content">
+        <strong>Real-world texts</strong>
+        <p class="muted">Type authentic content with emails, URLs, quotes, and punctuation.</p>
+      </div>
+      <div class="stars" data-lesson="lesson-5" aria-label="Rate lesson 5"></div>
+    </div>
+  </section>
+  <script src="theme.js"></script>
+  <script src="auth.js"></script>
+  <script src="lessons.js"></script>
+</body>
+</html>

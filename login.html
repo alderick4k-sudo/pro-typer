@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login — Typing Master</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-left">
+      <h1>ProTyper</h1>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="register.html">Register</a>
+      <button id="themeToggle" class="nav-btn" aria-label="Toggle theme">🌙</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="form-grid">
+      <div class="signup-hero card">
+        <div style="font-size:48px">🔐</div>
+        <h3>Welcome back</h3>
+        <p class="muted">Log in to access your lessons, saved results and personalized drills.</p>
+        <p class="small muted">Demo accounts are stored locally in your browser.</p>
+      </div>
+
+      <form id="loginForm" class="card" aria-label="Login form">
+        <div class="form-field">
+          <label>Username or email</label>
+          <input id="username" required placeholder="you@example.com or username">
+        </div>
+        <div class="form-field">
+          <label>Password</label>
+          <input id="password" type="password" required>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px;margin-top:8px">
+          <button type="submit" class="btn">Log in</button>
+          <a href="register.html" class="small muted">Create account</a>
+        </div>
+
+        <p id="msg" class="muted small" style="margin-top:8px"></p>
+      </form>
+    </div>
+  </main>
+
+  <script src="theme.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    const form = document.getElementById('loginForm');
+    const params = new URLSearchParams(window.location.search);
+    const nextUrl = params.get('next');
+    form.addEventListener('submit', e=>{
+      e.preventDefault();
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value;
+      const r = Auth.login(u,p);
+      const msg = document.getElementById('msg');
+      if(r.ok){
+        msg.textContent='Logged in — redirecting...';
+        setTimeout(()=>{ if(nextUrl) location.href = nextUrl; else location.href = 'index.html'; },600);
+      } else { msg.textContent = r.message; }
+    });
+  </script>
+</body>
+</html>

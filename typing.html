@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ProTyper — Test</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-left">
+      <button id="backBtn" class="nav-btn" aria-label="Go back">🔙</button>
+      <h1><a href="index.html">ProTyper</a></h1>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="typing.html">Try the Test</a>
+      <a href="login.html">Login</a>
+      <a href="profile.html">Profile</a>
+      <button id="themeToggle" class="nav-btn" aria-label="Toggle theme">🌙</button>
+    </nav>
+  </header>
+
+  <main class="container test-container">
+    <h2>Typing Test</h2>
+    <div id="sample" class="sample-text"></div>
+
+    <div class="exercise-ui">
+      <div id="wordsList" class="words-list" aria-live="polite"></div>
+
+      <div id="keyboard" class="keyboard" aria-hidden="false">
+        <!-- rows will be rendered via static markup -->
+        <div class="k-row"> 
+          <span class="k" data-key="q">q</span><span class="k" data-key="w">w</span><span class="k" data-key="e">e</span><span class="k" data-key="r">r</span><span class="k" data-key="t">t</span><span class="k" data-key="y">y</span><span class="k" data-key="u">u</span><span class="k" data-key="i">i</span><span class="k" data-key="o">o</span><span class="k" data-key="p">p</span>
+        </div>
+        <div class="k-row">
+          <span class="k" data-key="a">a</span><span class="k" data-key="s">s</span><span class="k" data-key="d">d</span><span class="k" data-key="f">f</span><span class="k" data-key="g">g</span><span class="k" data-key="h">h</span><span class="k" data-key="j">j</span><span class="k" data-key="k">k</span><span class="k" data-key="l">l</span>
+        </div>
+        <div class="k-row">
+          <span class="k" data-key="z">z</span><span class="k" data-key="x">x</span><span class="k" data-key="c">c</span><span class="k" data-key="v">v</span><span class="k" data-key="b">b</span><span class="k" data-key="n">n</span><span class="k" data-key="m">m</span><span class="k" data-key=",">,</span><span class="k" data-key=".">.</span>
+        </div>
+        <div class="k-row">
+          <span class="k wide" data-key="space">space</span>
+        </div>
+      </div>
+
+      <textarea id="inputArea" placeholder="Start typing here..." rows="3" aria-label="typing input"></textarea>
+    </div>
+
+    <div class="controls">
+      <div class="stats">
+        <span>Time: <strong id="time">0</strong>s</span>
+        <span>WPM: <strong id="wpm">0</strong></span>
+        <span>Accuracy: <strong id="accuracy">0</strong>%</span>
+      </div>
+      <div class="buttons">
+        <button id="restart">Restart</button>
+        <button id="finish">Finish</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="theme.js"></script>
+  <script src="auth.js"></script>
+  <script src="typing.js"></script>
+</body>
+</html>

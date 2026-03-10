@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Profile — Typing Master</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-left">
+      <button id="backBtn" class="nav-btn" aria-label="Go back">🔙</button>
+      <h1><a href="index.html">ProTyper</a></h1>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="typing.html">Try Test</a>
+      <button id="themeToggle" class="nav-btn" aria-label="Toggle theme">🌙</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2>Your Profile</h2>
+    <div id="profileBox" class="card" style="padding:12px">
+      <p id="userWelcome">Not signed in.</p>
+      <button id="logoutBtn">Logout</button>
+    </div>
+
+    <div id="summaryArea" class="profile-summary" style="display:none">
+      <div class="level-badge" id="levelBadge">Level</div>
+      <div class="profile-metrics">
+        <div><strong id="avgWpm">0</strong> WPM <span class="small-muted">(avg)</span></div>
+        <div><strong id="avgAcc">0</strong>% Accuracy <span class="small-muted">(avg)</span></div>
+        <div class="stars-display" id="starsDisplay" aria-hidden="false"></div>
+      </div>
+    </div>
+
+    <h3>Your Practice Log</h3>
+    <div id="logs" class="card" style="padding:12px"></div>
+  </main>
+
+  <script src="theme.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    const user = Auth.getCurrentUser();
+    const welcome = document.getElementById('userWelcome');
+    const logsEl = document.getElementById('logs');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const summary = document.getElementById('summaryArea');
+    const avgWpmEl = document.getElementById('avgWpm');
+    const avgAccEl = document.getElementById('avgAcc');
+    const levelBadge = document.getElementById('levelBadge');
+    const starsDisplay = document.getElementById('starsDisplay');
+
+    function computeProfileMetrics(items){
+      if(!items || items.length===0) return { avgWpm:0, avgAcc:0 };
+      // consider most recent 10
+      const recent = items.slice(0,10);
+      const sumWpm = recent.reduce((s,it)=>s + (parseInt(it.wpm)||0),0);
+      const sumAcc = recent.reduce((s,it)=>s + (parseInt(it.accuracy)||0),0);
+      const avgWpm = Math.round(sumWpm / recent.length);
+      const avgAcc = Math.round(sumAcc / recent.length);
+      return { avgWpm, avgAcc };
+    }
+
+    function levelFromWpm(wpm){
+      if(wpm < 30) return 'Beginner';
+      if(wpm < 60) return 'Intermediate';
+      if(wpm < 90) return 'Advanced';
+      return 'Pro';
+    }
+
+    function starsFromAcc(acc){
+      if(acc >= 95) return 5;
+      if(acc >= 90) return 4;
+      if(acc >= 80) return 3;
+      if(acc >= 70) return 2;
+      if(acc >= 60) return 1;
+      return 0;
+    }
+
+    function renderStars(n){
+      starsDisplay.innerHTML = '';
+      for(let i=1;i<=5;i++){
+        const s = document.createElement('span');
+        s.className = 'profile-star' + (i<=n? ' filled':'');
+        s.textContent = '★';
+        starsDisplay.appendChild(s);
+      }
+    }
+
+    if(!user){
+      welcome.textContent = 'Not signed in — please login or register.';
+      logoutBtn.style.display='none';
+    }
+    else {
+      welcome.innerHTML = 'Signed in as <strong>'+user+'</strong>';
+      const items = Auth.getLogs(user);
+      if(items.length===0){
+        logsEl.textContent = 'No practice logs yet.';
+      } else {
+        // compute metrics and show summary
+        const metrics = computeProfileMetrics(items);
+        avgWpmEl.textContent = metrics.avgWpm;
+        avgAccEl.textContent = metrics.avgAcc;
+        levelBadge.textContent = levelFromWpm(metrics.avgWpm);
+        renderStars(starsFromAcc(metrics.avgAcc));
+        summary.style.display = 'flex';
+
+        // show logs (most recent first)
+        logsEl.innerHTML = items.map(it=> '<div style="padding:8px;border-bottom:1px solid #eef"><strong>'+ (it.wpm||0) + ' WPM</strong> — '+(it.accuracy||0)+'% — '+ new Date(it.at).toLocaleString() +'<div style="color:var(--muted);font-size:0.95rem">'+ (it.sample||'') +'</div></div>').join('');
+      }
+    }
+
+    logoutBtn.addEventListener('click', ()=>{ Auth.logout(); location.href='index.html'; });
+  </script>
+</body>
+</html>
